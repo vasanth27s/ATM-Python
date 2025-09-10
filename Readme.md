@@ -4,7 +4,6 @@ Install python3
 Run Command : 
 Python3 atm.py
 
-ATM SIMULATOR IN PYTHON
 
 Username: vasanth
 
