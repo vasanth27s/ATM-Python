@@ -1,21 +1,13 @@
-#!/usr/bin/python3
 import getpass
 import os
 import time
 
-# ==============================
-# ATM Simulation System (400+ lines)
-# ==============================
+users = ["kumar", "praveen", "vasanth"]
+pins = ["2727", "2222", "2727"]
+amounts = [1000, 2000, 3000000000]
 
-# Predefined users
-users = ["vasanth", "praveen", "kumar"]
-pins = ["2727", "2222", "3333"]
-amounts = [1000, 2000, 3000]
-
-# Maximum login attempts
 MAX_ATTEMPTS = 3
 
-# Helper function for printing decorated messages
 def print_box(msg):
     print("-" * (len(msg) + 10))
     print("*" * (len(msg) + 10))
@@ -23,11 +15,9 @@ def print_box(msg):
     print("*" * (len(msg) + 10))
     print("-" * (len(msg) + 10))
 
-# Clear screen simulation
 def clear():
     print("\n" * 3)
 
-# Login function
 def login():
     count = 0
     while True:
@@ -50,7 +40,6 @@ def login():
     print_box("3 UNSUCCESSFUL ATTEMPTS - CARD LOCKED")
     exit()
 
-# Display main menu
 def main_menu(user_index):
     while True:
         print("\n==============================")
@@ -80,11 +69,9 @@ def main_menu(user_index):
         else:
             print_box("INVALID OPTION - PLEASE TRY AGAIN")
 
-# View balance
 def view_balance(user_index):
     print_box(f"{users[user_index].capitalize()}, YOUR BALANCE IS: {amounts[user_index]} INR")
 
-# Withdraw money
 def withdraw(user_index):
     try:
         cash_out = int(input("ENTER AMOUNT TO WITHDRAW: "))
@@ -100,7 +87,6 @@ def withdraw(user_index):
     except ValueError:
         print_box("INVALID INPUT - ENTER NUMERIC VALUE")
 
-# Deposit money
 def deposit(user_index):
     try:
         cash_in = int(input("ENTER AMOUNT TO DEPOSIT: "))
@@ -114,7 +100,6 @@ def deposit(user_index):
     except ValueError:
         print_box("INVALID INPUT - ENTER NUMERIC VALUE")
 
-# Change PIN
 def change_pin(user_index):
     old_pin = getpass.getpass("ENTER CURRENT PIN: ")
     if old_pin != pins[user_index]:
@@ -136,7 +121,6 @@ def change_pin(user_index):
         pins[user_index] = new_pin
         print_box("PIN SUCCESSFULLY CHANGED")
 
-# Transfer money between users
 def transfer_money(user_index):
     recipient = input("ENTER RECIPIENT USERNAME: ").lower()
     if recipient not in users:
@@ -157,14 +141,11 @@ def transfer_money(user_index):
     except ValueError:
         print_box("INVALID INPUT - ENTER NUMERIC VALUE")
 
-# Quit ATM
 def quit_atm():
-    print_box("THANK YOU FOR USING OUR ATM. GOODBYE!")
+    print_box("THANK YOU FOR USING OUR ATM.")
     exit()
 
-# ==============================
-# Main Program Execution
-# ==============================
+
 if __name__ == "__main__":
     clear()
     print_box("WELCOME TO THE ATM SYSTEM")
